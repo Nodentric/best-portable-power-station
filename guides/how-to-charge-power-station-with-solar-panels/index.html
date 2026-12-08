@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>How to Charge a Power Station With Solar Panels</title>
+<meta name="description" content="Panel watts and approximate charging times for a 1,024Wh station, voltage and connector checks, series and parallel in plain words, and a pre-buy checklist." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to charge a power station with solar panels",
+  "description": "Panel watts and approximate charging times for a 1,024Wh station, voltage and connector checks, series and parallel in plain words, and a pre-buy checklist.",
+  "author": {
+    "@type": "Organization",
+    "name": "Best Portable Power Station"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Best Portable Power Station"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://bestportablepowerstation.com/guides/how-to-charge-power-station-with-solar-panels/"
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long does it take to charge a power station with solar panels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Approximately, for a 1,024Wh station in good sun: about 13 to 16 hours with a 100W panel, about 7 to 9 hours with a 200W panel, and about 3.5 to 5 hours with a 400W panel — if the station accepts that much solar. Real times depend on sun, shade, angle and whether the station is powering devices at the same time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use any solar panel with any power station?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The panel’s open-circuit voltage must sit inside the station’s solar input window, and the connectors must match, directly or with the right adapter cable. Check Voc first, then the connector, then the watt cap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between series and parallel solar panels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In series, voltages add up and current stays the same; in parallel, currents add up and voltage stays the same. Series helps reach a station’s minimum voltage, parallel is safer near the voltage ceiling and copes better when one panel is shaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I charge a power station with solar while using it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Solar energy powers your devices first and the remainder charges the battery, so the refill is slower while a fridge or other load is running. That is normal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a separate solar charge controller?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most portable power stations, no — the MPPT charge controller is built into the station’s solar input. You only need a separate controller for a bare battery or a fixed off-grid system, which is a different setup from a portable station."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f4f5f4; --surface:#ffffff; --ink:#12181c; --muted:#4e5c64;
+    --line:#d8dedf; --line-strong:#12181c;
+    --accent:#c2430a; --accent-strong:#9a3406; --accent-soft:#fbeee4;
+    --good:#1d7042; --bad:#b3372c;
+    --dark:#10161a; --dark-2:#1a2228; --on-dark:#e9eff1; --on-dark-muted:#a9bcc4;
+    --chip:#eceff0;
+    --radius:5px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1013; --surface:#141a1e; --ink:#edf2f3; --muted:#a5b3ba;
+      --line:#2a3339; --line-strong:#edf2f3;
+      --accent:#ff7a3d; --accent-strong:#ffa071; --accent-soft:#2e1a0e;
+      --good:#4cc07c; --bad:#e07a6d; --chip:#1d262c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+  body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  h1,h2,h3{font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.15;margin:0;font-weight:700}
+  h2{font-size:clamp(1.5rem,3.6vw,2.05rem);letter-spacing:-.02em}
+  h3{font-size:1.12rem;letter-spacing:-.01em}
+  p{margin:.6em 0}
+  a{color:var(--accent-strong);text-underline-offset:2px}
+  @media (prefers-color-scheme: dark){ a{color:var(--accent)} }
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:2px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  section[id],article[id]{scroll-margin-top:84px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:56px 0 10px}
+  .sec-head{max-width:700px;margin-bottom:26px;border-top:3px solid var(--line-strong);padding-top:18px}
+  .sec-head p{color:var(--muted);font-size:1.02rem;margin:.55em 0 0}
+  .tag{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.02em;text-transform:none;font-size:.85rem;color:var(--accent-strong);margin-bottom:10px}
+  @media (prefers-color-scheme: dark){ .tag{color:var(--accent)} }
+  /* Disclosure strip — one line, never a paragraph */
+  .disclosure-strip{background:var(--dark);color:var(--on-dark-muted);font-size:.83rem;padding:7px 0}
+  .disclosure-strip .wrap{display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden}
+  .disclosure-strip b{color:var(--on-dark);white-space:nowrap;font-weight:600}
+  .disclosure-strip span{overflow:hidden;text-overflow:ellipsis}
+  .disclosure-strip a{color:var(--on-dark);white-space:nowrap}
+  /* Header — slim single bar; not sticky on phones */
+  header.site{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line-strong)}
+  .nav{display:flex;align-items:center;gap:10px 18px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+  .brand span{color:var(--accent-strong);font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.7rem;letter-spacing:.04em;margin-left:9px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .brand span{color:var(--accent)} }
+  nav.main{display:flex;gap:0;flex-wrap:wrap;margin-left:auto}
+  nav.main a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;padding:7px 9px;min-height:36px;display:inline-flex;align-items:center;border-radius:3px}
+  nav.main a:hover{background:var(--chip);text-decoration:underline;text-underline-offset:3px}
+  .region-switch{display:flex;align-items:center;gap:0;background:transparent;border:1px solid var(--line);border-radius:var(--radius);padding:2px}
+  .region-switch button{border:0;background:transparent;font:inherit;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.8rem;padding:5px 10px;border-radius:3px;cursor:pointer;color:var(--muted);min-height:32px}
+  .region-switch button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+  /* Hero — flat ink panel, one primary action, facts as a ruled strip */
+  .hero{background:var(--dark);color:var(--on-dark);padding:48px 0 54px}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:start}
+  .hero h1{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+  .hero h1 em{font-style:normal;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:5px}
+  .hero .lede{font-size:1.08rem;color:var(--on-dark-muted);max-width:33em;margin-top:16px}
+  .hero-ctas{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;border-radius:var(--radius);padding:12px 20px;min-height:48px;font-size:1rem;border:0;cursor:pointer}
+  .btn-amber{background:var(--accent);color:#fff}
+  .btn-amber:hover{background:var(--accent-strong)}
+  @media (prefers-color-scheme: dark){ .btn-amber{color:#181008} .btn-amber:hover{background:var(--accent-strong)} }
+  .btn-ghost{background:transparent;color:var(--on-dark);border:0;padding:12px 2px;text-decoration:underline;text-underline-offset:4px;border-radius:0}
+  .btn-ghost:hover{color:#fff}
+  .hero-points{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-top:1px solid var(--dark-2);padding-top:14px}
+  .hero-points span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:500;color:var(--on-dark-muted);padding:2px 14px 2px 0;margin-right:14px;border-right:1px solid var(--dark-2)}
+  .hero-points span:last-child{border-right:0}
+  .hero figure{margin:0}
+  .hero img{width:100%;border-radius:var(--radius);display:block;aspect-ratio:4/3.4;object-fit:cover}
+  .hero figcaption{font-size:.82rem;color:var(--on-dark-muted);margin-top:9px;line-height:1.45}
+  /* Quick picker — an index, not four identical cards */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:0;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line-strong)}
+  .quick a{padding:16px 18px 18px;text-decoration:none;color:var(--ink);display:block;border-left:1px solid var(--line)}
+  .quick a:first-child{border-left:0}
+  .quick a:hover{background:var(--chip)}
+  .quick a:hover h3{text-decoration:underline;text-underline-offset:3px}
+  .quick .q-ico{display:block;margin-bottom:10px}
+  .quick h3{font-size:1rem}
+  .quick p{font-size:.88rem;color:var(--muted);margin:.3em 0 0;line-height:1.45}
+  svg.ic{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* Product entries — spec sheets, no shadows, no nested boxes */
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  .card{background:transparent;border:0;border-top:2px solid var(--line-strong);border-radius:0;padding:20px 0 26px;display:flex;flex-direction:column}
+  .card .badge{align-self:flex-start;background:transparent;color:var(--accent-strong);font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.02em;text-transform:none;font-size:.82rem;padding:0;border-radius:0}
+  @media (prefers-color-scheme: dark){ .card .badge{color:var(--accent)} }
+  .card h3{font-size:1.3rem;margin-top:6px;letter-spacing:-.015em}
+  .card .brandline{color:var(--muted);font-weight:500;font-size:.92rem}
+  .specrow{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0 4px;border-top:1px solid var(--line)}
+  .specrow span{background:transparent;border-radius:0;padding:7px 10px 7px 0;font-size:.9rem;font-weight:400;color:var(--muted);border-bottom:1px solid var(--line)}
+  .specrow span b{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink);font-size:.95rem}
+  .proscons{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.92rem;margin:10px 0 16px}
+  .proscons ul{margin:5px 0 0;padding-left:16px}
+  .proscons li{margin:3px 0}
+  .proscons .pc-t{font-weight:600;font-size:.8rem;font-family:"IBM Plex Mono",monospace}
+  .pc-pro .pc-t{color:var(--good)} .pc-con .pc-t{color:var(--bad)}
+  .card .why{color:var(--ink);font-size:.97rem}
+  .pricebox{margin-top:auto;border:0;border-top:1px solid var(--line);background:transparent;border-radius:0;padding:14px 0 0}
+  .pricebox .p-label{font-size:.8rem;font-weight:600;font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+  .pricebox .p-note{font-size:.88rem;color:var(--muted);display:inline}
+  .buy-btn{margin-top:12px;display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:var(--surface) !important;text-decoration:none;font-weight:600;border-radius:var(--radius);padding:12px;min-height:48px;text-align:center}
+  .buy-btn:hover{background:var(--accent-strong);color:#fff !important}
+  .placeholder-note{font-size:.78rem;color:var(--muted);margin-top:7px}
+  /* Calculator — one ruled panel; result is a dark readout block */
+  .calc{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line-strong);border-radius:0;overflow:visible}
+  .calc-top{background:transparent;color:var(--ink);padding:20px 22px 0}
+  .calc-top h3{color:var(--ink);font-size:1.15rem}
+  .calc-top p{color:var(--muted);margin:.3em 0 0;font-size:.94rem}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px 4px}
+  .presets button{font:inherit;font-weight:600;font-size:.9rem;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:8px 14px;cursor:pointer;min-height:40px}
+  .presets button:hover{background:var(--chip)}
+  .presets button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+  .device-list{padding:8px 22px 4px;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .device{display:flex;align-items:center;gap:11px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;background:transparent}
+  .device.on{border-color:var(--line);background:transparent}
+  .device .toggle{flex:0 0 auto;width:38px;height:38px;border-radius:var(--radius);border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .device.on .toggle{background:var(--accent);border-color:var(--accent);color:#fff}
+  .device .d-name{font-weight:600;font-size:.94rem;line-height:1.25}
+  .device .d-watts{font-size:.8rem;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  .device .d-inputs{margin-left:auto;display:flex;gap:8px;align-items:flex-end}
+  .device:not(.on) .d-inputs{opacity:.32}
+  .device label{font-size:.68rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;display:flex;flex-direction:column;gap:2px}
+  .device input[type="number"]{width:56px;font:inherit;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92rem;padding:5px 7px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);min-height:38px}
+  .device input[type="number"]:disabled{cursor:not-allowed}
+  .calc-result{margin:18px 22px 22px;background:var(--dark);color:var(--on-dark);border:0;border-radius:var(--radius);padding:18px 20px}
+  .calc-result .r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .calc-result .r-num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(1.25rem,3.4vw,1.7rem);letter-spacing:-.01em}
+  .calc-result .r-lab{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--on-dark-muted);margin-top:2px}
+  .calc-result .r-rec{margin:14px 0 0;font-size:.98rem;color:var(--on-dark)}
+  .calc-result .r-rec b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .calc-note{padding:0 22px 20px;font-size:.87rem;color:var(--muted);margin:0}
+  /* Comparison table — ruled ledger, mono figures */
+  .table-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line-strong);border-radius:0;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  caption{text-align:left;font-weight:600;padding:15px 16px 6px;font-size:1rem}
+  th,td{padding:10px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+  thead th{background:transparent;color:var(--muted);border-top:0;border-bottom:2px solid var(--line-strong);font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.03em;text-transform:none;font-size:.8rem}
+  tbody tr:nth-child(even){background:transparent}
+  tbody tr:hover{background:var(--chip)}
+  td{font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+  td.model{font-weight:600;font-family:"IBM Plex Sans",sans-serif;font-size:.93rem}
+  td[data-label="Best for"]{font-family:"IBM Plex Sans",sans-serif}
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filter-row button{font:inherit;font-weight:600;font-size:.9rem;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:8px 14px;cursor:pointer;min-height:40px}
+  .filter-row button:hover{background:var(--chip)}
+  .filter-row button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  /* Brand verdict — columns divided by rules, not cards */
+  .versus{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--line-strong)}
+  .v-card{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:18px 20px 20px;box-shadow:none}
+  .v-card:first-child{border-left:0;padding-left:0}
+  .v-card h3{font-size:1.2rem}
+  .v-card .v-tag{font-weight:600;color:var(--accent-strong);font-size:.9rem;margin-top:2px}
+  @media (prefers-color-scheme: dark){ .v-card .v-tag{color:var(--accent)} }
+  .v-card ul{padding-left:17px;margin:10px 0 16px;font-size:.94rem}
+  .v-card li{margin:5px 0}
+  .verdict{margin-top:22px;background:var(--accent-soft);border:0;border-left:4px solid var(--accent);border-radius:0;padding:18px 20px}
+  /* Guides — editorial articles, hairline separated */
+  .guides{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  .guide{background:transparent;border:0;border-top:2px solid var(--line-strong);border-radius:0;overflow:visible;padding:20px 0 26px}
+  .guide img{width:100%;height:200px;object-fit:cover;display:block;border-radius:var(--radius);margin-bottom:16px}
+  .guide .g-body{padding:0}
+  .guide .g-size{display:block;background:transparent;color:var(--ink);font-weight:600;font-family:"IBM Plex Mono",monospace;border-radius:0;padding:0;font-size:.86rem;margin:8px 0 4px}
+  .guide ul{padding-left:18px;margin:8px 0;font-size:.95rem}
+  .guide li{margin:4px 0}
+  .guide p{color:var(--muted);font-size:.96rem}
+  .guide p b,.guide li b{color:var(--ink)}
+  .guide-figure{margin:26px 0 0}
+  .guide-figure img{width:100%;height:300px;object-fit:cover;border-radius:var(--radius);display:block}
+  .guide-figure figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+  /* Regions — plain reference columns */
+  .regions{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--line-strong)}
+  .region{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:18px 20px 6px}
+  .region:first-child{border-left:0;padding-left:0}
+  .region h3{display:flex;align-items:baseline;gap:9px;font-size:1.08rem}
+  .region .flag{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--surface);border-radius:3px;padding:2px 8px;font-size:.8rem;font-weight:600;letter-spacing:.04em}
+  .region dl{margin:8px 0 0;font-size:.93rem}
+  .region dt{font-weight:600;margin-top:10px}
+  .region dd{margin:2px 0 0;color:var(--muted)}
+  /* Checklist — numbered, not fake checkboxes */
+  .checklist{background:transparent;border:0;border-top:2px solid var(--line-strong);border-radius:0;padding:6px 0 0}
+  .checklist ul{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px;counter-reset:cl}
+  .checklist li{padding:11px 0 11px 34px;position:relative;font-size:.96rem;border-bottom:1px solid var(--line)}
+  .checklist li::before{counter-increment:cl;content:counter(cl,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;color:var(--accent-strong)}
+  @media (prefers-color-scheme: dark){ .checklist li::before{color:var(--accent)} }
+  .checklist li::after{content:none}
+  /* FAQ — open ruled list */
+  details{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:0;padding:2px 0}
+  details:first-of-type{border-top:2px solid var(--line-strong)}
+  summary{font-weight:600;cursor:pointer;padding:14px 0;font-size:1.02rem;list-style-position:outside}
+  summary:hover{color:var(--accent-strong)}
+  details p{color:var(--muted);padding-bottom:16px;margin:0;max-width:46em}
+  .disclosure-full{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0;padding:22px}
+  .disclosure-full p{font-size:.95rem;color:var(--muted)}
+  footer{margin-top:60px;background:var(--dark);color:var(--on-dark-muted);padding:36px 0 42px;font-size:.92rem}
+  footer .f-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+  footer h3{color:var(--on-dark);font-size:1rem;margin-bottom:8px}
+  footer a{color:var(--on-dark)}
+  footer ul{list-style:none;padding:0;margin:0}
+  footer li{margin:5px 0}
+  .updated{font-size:.86rem;color:var(--muted);margin-top:16px}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero img{aspect-ratio:16/10}
+    .quick{grid-template-columns:1fr 1fr}
+    .quick a{border-left:0;border-top:1px solid var(--line)}
+    .quick a:nth-child(-n+2){border-top:0}
+    .quick a:nth-child(even){border-left:1px solid var(--line)}
+    .versus,.regions{grid-template-columns:1fr;border-top:2px solid var(--line-strong)}
+    .v-card,.region{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .v-card:first-child,.region:first-child{border-top:0}
+    .device-list{grid-template-columns:1fr}
+    footer .f-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .disclosure-strip .wrap{white-space:normal;flex-wrap:wrap}
+    .disclosure-strip span{overflow:visible;text-overflow:clip}
+    header.site{position:static}
+    section[id],article[id]{scroll-margin-top:16px}
+    section{padding:44px 0 8px}
+    .brand span{display:none}
+    nav.main{margin-left:0;order:3;width:100%}
+    .region-switch{margin-left:auto}
+    .picks,.guides{grid-template-columns:1fr}
+    .proscons{grid-template-columns:1fr;gap:8px}
+    .checklist ul{grid-template-columns:1fr}
+    .quick{grid-template-columns:1fr}
+    .quick a{border-top:1px solid var(--line)}
+    .quick a:nth-child(even){border-left:0}
+    .quick a:first-child{border-top:0}
+    .hero{padding:36px 0 40px}
+    .hero-ctas{gap:14px}
+    .btn-amber{width:100%}
+    /* Keep the calculator answer in reach while tapping devices */
+    .calc-result{position:sticky;bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:5;margin:14px 14px 16px}
+    .calc-result .r-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .presets,.device-list{padding-left:16px;padding-right:16px}
+    .calc-top{padding-left:16px;padding-right:16px}
+    .calc-note{padding-left:16px;padding-right:16px}
+    /* Stack tables into labelled rows — no sideways scrolling */
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tbody tr{border-top:2px solid var(--line);padding:8px 0}
+    tbody tr:hover{background:transparent}
+    td{border-top:0;padding:5px 16px;display:flex;justify-content:space-between;gap:16px;text-align:right}
+    td::before{content:attr(data-label);font-weight:600;color:var(--muted);font-size:.78rem;font-family:"IBM Plex Sans",sans-serif;text-align:left;padding-top:2px}
+    td.model{background:var(--chip);font-size:1rem;text-align:left}
+    td.model::before{content:""}
+    caption{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="disclosure-strip">
+  <div class="wrap">
+    <b>Affiliate disclosure</b>
+    <span>Buy buttons earn us a commission at no extra cost to you. They are placeholders until affiliate IDs are added, and prices are always checked at the retailer.</span>
+    <a href="#affiliate-disclosure">Full disclosure</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../../">Best Portable Power Station<span>bestportablepowerstation.com</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../#calculator">Size calculator</a>
+      <a href="../what-size-power-station-do-i-need/">Sizing guide</a>
+      <a href="../best-portable-power-station-under-500/">Under 500</a>
+      <a href="../how-to-charge-power-station-with-solar-panels/">Solar charging</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" style="font-size:.88rem;color:var(--muted);margin-bottom:14px"><a href="../../">Home</a> &nbsp;/&nbsp; Guides &nbsp;/&nbsp; Solar charging</nav>
+      <div class="sec-head">
+        <span class="tag">Solar guide</span>
+        <h1>How to charge a power station with solar panels</h1>
+        <p class="lede" style="font-size:1.08rem;color:var(--muted);max-width:38em">Match the panel’s voltage to your station’s solar input, mind the watt cap, and expect real charging times a third longer than the label maths — worked examples inside.</p>
+        <p class="updated">Updated 8 December 2026. Specs are the manufacturers’ published figures — confirm them on the retailer page before buying. We have not tested these models ourselves; this guide is based on published specifications and runtime maths.</p>
+      </div>
+
+      <div class="verdict">
+        <p><b>Short answer:</b> plug a panel whose open-circuit voltage sits inside your station’s solar input window into the station’s solar port, point the panel at the sun, and wait. A 200W panel refills a 1,024Wh station in roughly a day of good sun; a 100W panel takes about twice as long. The numbers below are approximate — real charging time depends on sun, shade, angle and the station’s solar input cap — and the voltage check matters more than the wattage: get the voltage wrong and the station will not charge, or worse.</p>
+      </div>
+
+      <h2>How solar charging works, in plain words</h2>
+      <p>A portable power station is a battery with an inverter and a charge controller in one box. A solar panel is not a battery: it makes electricity only while the sun hits it, and it makes direct current (DC) at a voltage that rises and falls with the light. The station’s solar input takes that DC, and its built-in MPPT charge controller — maximum power point tracking, a circuit that constantly adjusts to take the most power the panel can give in the current light — turns it into a safe charge for the battery.</p>
+      
+      
+
+      <h2>Panel watts and charging times: worked examples</h2>
+      <p>Take a 1,024Wh station — the EcoFlow DELTA 2, for example, at 1,024Wh with a 500W solar input — and ask how long each panel size takes to refill it from empty. The ideal maths is simple: divide the battery size by the panel watts. The realistic maths adds the 70 to 80 percent real-world output, plus charging losses in the station, so the realistic figure is roughly a third longer than the ideal one. Neither figure counts the sun going down.</p>
+      <p><b>100W panel:</b> ideal, 1,024 ÷ 100 = about 10 hours of perfect sun. Realistic, about 13 to 16 hours of good sun — in practice, two sunny days, because you do not get ten hours of peak sun in one day in most places. A 100W panel suits a 256Wh station far better than a 1,024Wh one: the same maths gives about 2.5 hours ideal, or 3 to 4 hours realistic, for a 256Wh battery.</p>
+      <p><b>200W panel:</b> ideal, 1,024 ÷ 200 = about 5 hours. Realistic, about 7 to 9 hours of good sun — roughly one long sunny day, if the panel stays unshaded and well angled. This is the sweet spot for a 1,024Wh station on a camping trip: one panel, one day, one refill, in decent conditions.</p>
+      <p><b>400W panel:</b> ideal, 1,024 ÷ 400 = about 2.5 hours. Realistic, about 3.5 to 5 hours of good sun. That assumes the station can actually accept 400W — the DELTA 2 can, with its 500W cap, but a station with a 200W or 220W solar cap would clip the extra watts and charge no faster than with a 200W panel. Check the cap before buying the bigger panel.</p>
+
+      <div class="table-card">
+      <table>
+        <caption>Approximate charging times for a 1,024Wh station — ideal vs realistic, good sun, no shade</caption>
+        <thead><tr><th>Panel size</th><th>Ideal time (label watts)</th><th>Realistic time (approx.)</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td class="model" data-label="Panel size">100W</td><td data-label="Ideal time">About 10 hours</td><td data-label="Realistic time">About 13–16 hours</td><td data-label="What it means">Two sunny days; better matched to a 256Wh station</td></tr>
+          <tr><td class="model" data-label="Panel size">200W</td><td data-label="Ideal time">About 5 hours</td><td data-label="Realistic time">About 7–9 hours</td><td data-label="What it means">Roughly one long sunny day for a 1,024Wh station</td></tr>
+          <tr><td class="model" data-label="Panel size">400W</td><td data-label="Ideal time">About 2.5 hours</td><td data-label="Realistic time">About 3.5–5 hours</td><td data-label="What it means">Fastest here — only if the station accepts 400W</td></tr>
+        </tbody>
+      </table>
+      </div>
+      
+
+      <h2>Will a panel work with your station? The compatibility check</h2>
+      <p>Compatibility is three numbers on the station’s spec sheet and three numbers on the panel’s label. The station gives you a maximum solar watts, a voltage window and a maximum current. The panel gives you its rated watts, its open-circuit voltage (Voc) and its short-circuit current (Isc), plus its operating voltage (Vmp) and current (Imp). Match them in this order: voltage first, then current, then watts.</p>
+      <p><b>Voltage is the hard limit.</b> Voc is the highest voltage the panel makes, with nothing plugged in, and it rises in cold weather. That total Voc — adding panels together if you wire them in series, as explained below — must stay below the station’s maximum solar voltage, including a cold-morning margin. Exceed it and the station may refuse to charge, or the input may be damaged. Never guess this number: read it on the panel label and in the station manual.</p>
+      
+      
+
+      <div class="table-card">
+      <table>
+        <caption>Solar input limits — manufacturer specs, verified December 2026</caption>
+        <thead><tr><th>Station</th><th>Max solar</th><th>Voltage window</th><th>Max current</th></tr></thead>
+        <tbody>
+          <tr><td class="model" data-label="Station">EcoFlow RIVER 2 (256Wh)</td><td data-label="Max solar">110W</td><td data-label="Voltage window">11–30V</td><td data-label="Max current">8A</td></tr>
+          <tr><td class="model" data-label="Station">EcoFlow RIVER 2 Max (512Wh)</td><td data-label="Max solar">220W</td><td data-label="Voltage window">11–50V</td><td data-label="Max current">13A</td></tr>
+          <tr><td class="model" data-label="Station">EcoFlow DELTA 2 (1,024Wh)</td><td data-label="Max solar">500W</td><td data-label="Voltage window">11–60V</td><td data-label="Max current">15A</td></tr>
+          <tr><td class="model" data-label="Station">Bluetti AC180 (1,152Wh)</td><td data-label="Max solar">500W</td><td data-label="Voltage window">12–60V</td><td data-label="Max current">10A</td></tr>
+          <tr><td class="model" data-label="Station">Jackery Explorer 1000 v2 (1,070Wh)</td><td data-label="Max solar">400W</td><td data-label="Voltage window">Check manual</td><td data-label="Max current">Check manual</td></tr>
+          <tr><td class="model" data-label="Station">Bluetti EB3A (268Wh)</td><td data-label="Max solar">200W</td><td data-label="Voltage window">Check manual</td><td data-label="Max current">Check manual</td></tr>
+          <tr><td class="model" data-label="Station">Jackery Explorer 300 Plus (288Wh)</td><td data-label="Max solar">100W</td><td data-label="Voltage window">Check manual</td><td data-label="Max current">Check manual</td></tr>
+          <tr><td class="model" data-label="Station">Anker SOLIX C300 (288Wh)</td><td data-label="Max solar">100W</td><td data-label="Voltage window">11–28V</td><td data-label="Max current">8.2A</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>* The EB3A's voltage window varies by region and manual revision and we could not verify a single figure from Bluetti's own listing at the time of writing, so confirm it in the manual supplied with your unit before connecting a panel. The other figures in this table are from the makers' published specs and manuals. For the two Jackery models, the watt cap is published but the voltage and current limits are set out in the user manual rather than the product page summary, so read that manual before you buy a panel for them.</p>
+      
+
+      <h2>Connectors to check</h2>
+      <p>Most portable panels end in MC4 connectors, the weatherproof plug pair that has become the standard for solar. Most EcoFlow stations take solar through an XT60 port, so an EcoFlow panel ships with, or needs, an MC4-to-XT60 cable — check whether that cable is in the box, because some bundles include it and some do not. Bluetti stations generally take MC4 directly through their solar cable. Jackery uses a DC8020 barrel plug on its SolarSaga panels and stations, so a Jackery panel and a Jackery station pair naturally, while a Jackery panel on another brand’s station needs an adapter, and a third-party MC4 panel on a Jackery station needs the matching cable the other way round.</p>
+      
+
+      <h2>Series and parallel, in plain words</h2>
+      <p>Two panels can be wired together in two ways, and the choice changes the voltage, not just the watts. In series, you plug the positive of one panel into the negative of the next, like batteries end to end: the voltages add up, and the current stays the same. Two 21.8V panels in series make about 43.6V of open-circuit voltage. In parallel, you join positives to positives and negatives to negatives, usually with a branch connector: the current adds up, and the voltage stays the same. Two 100W panels in parallel still make about 21.8V, but twice the current.</p>
+      
+      
+
+      <h2>What to check before buying a panel</h2>
+      <p><b>Voltage first:</b> Voc, including a cold-morning margin, must fit your station’s window, and Vmp must sit inside it too. A panel that fits a DELTA 2 may not fit a RIVER 2, and a panel that fits in summer may not fit on a cold morning.</p>
+      <p><b>Watts against the cap:</b> match the panel to the station’s solar input cap. A panel much larger than the cap wastes money; a panel much smaller than the cap wastes sunny days. For a 256Wh station, 100W to 110W is enough; for a 1,024Wh station, 200W is a sensible starting point and 400W is the fast option where the station allows it.</p>
+      <p><b>Connector and cable:</b> confirm the panel connector, the station connector, and whether the adapter cable is included. Budget picks are covered in our <a href="../best-portable-power-station-under-500/">under-500 guide</a>, with each model’s solar cap listed, so you can match panel to station before you pay.</p>
+      
+      
+      <p>If the panel and the station are from different brands, the voltage and connector checks above are doubly important, and the station manual is the final authority. When the manual and a retailer listing disagree, trust the manual. And if you are choosing the station itself rather than the panel, compare the solar inputs first: the <a href="../../compare/jackery-explorer-1000-v2-vs-ecoflow-delta-2/">Jackery Explorer 1000 v2 vs EcoFlow DELTA 2</a> comparison (400W vs 500W solar input) and the <a href="../../compare/ecoflow-delta-2-vs-bluetti-ac180/">EcoFlow DELTA 2 vs Bluetti AC180</a> comparison (both 500W) show how much difference that one number makes to life off-grid. For the wider brand picture, see <a href="../../compare/jackery-vs-ecoflow-vs-bluetti/">Jackery vs EcoFlow vs Bluetti</a>.</p>
+
+      <div class="pricebox">
+        <p class="p-label">Panel to match a 1,024Wh station</p>
+        <p class="p-note">A 200W folding panel with MC4 connectors is the usual starting point for a DELTA 2 or AC180. Check the Voc against your station’s window, and confirm the MC4-to-XT60 cable is included for EcoFlow stations.</p>
+        <a class="buy-btn" href="#affiliate-disclosure">Check current price — 200W folding solar panel</a>
+<p class="placeholder-note">Affiliate link placeholder — no affiliate ID added yet</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">FAQ</span><h2>Frequently asked questions</h2></div>
+      <details>
+        <summary>How long does it take to charge a power station with solar panels?</summary>
+        <p>Approximately, for a 1,024Wh station in good sun: about 13 to 16 hours with a 100W panel, about 7 to 9 hours with a 200W panel, and about 3.5 to 5 hours with a 400W panel — if the station accepts that much solar. Real times depend on sun, shade, angle and whether the station is powering devices at the same time.</p>
+      </details>
+      <details>
+        <summary>Can I use any solar panel with any power station?</summary>
+        <p>No. The panel’s open-circuit voltage must sit inside the station’s solar input window, and the connectors must match, directly or with the right adapter cable. Check Voc first, then the connector, then the watt cap.</p>
+      </details>
+      <details>
+        <summary>What is the difference between series and parallel solar panels?</summary>
+        <p>In series, voltages add up and current stays the same; in parallel, currents add up and voltage stays the same. Series helps reach a station’s minimum voltage, parallel is safer near the voltage ceiling and copes better when one panel is shaded.</p>
+      </details>
+      <details>
+        <summary>Can I charge a power station with solar while using it?</summary>
+        <p>Yes. Solar energy powers your devices first and the remainder charges the battery, so the refill is slower while a fridge or other load is running. That is normal.</p>
+      </details>
+      <details>
+        <summary>Do I need a separate solar charge controller?</summary>
+        <p>For most portable power stations, no — the MPPT charge controller is built into the station’s solar input. You only need a separate controller for a bare battery or a fixed off-grid system, which is a different setup from a portable station.</p>
+      </details>
+    </div>
+  </section>
+  <!-- DISCLOSURE -->
+  <section id="affiliate-disclosure">
+    <div class="wrap">
+      <div class="disclosure-full">
+        <h2 style="font-size:1.4rem">Affiliate disclosure &amp; how this site works</h2>
+        <p><b>Status: placeholders only.</b> Best Portable Power Station is planned as an affiliate site for bestportablepowerstation.com. Every “check price” button on this page is currently an <b>affiliate link placeholder</b>: it points back to this disclosure instead of a retailer, because no affiliate IDs (Amazon Associates, brand direct programmes or network IDs) have been added yet. When real IDs are added, those buttons will link to retailers in the US, UK and Australia and we may earn a commission on qualifying purchases — at no additional cost to you.</p>
+        <p><b>Prices:</b> we deliberately do not print fixed prices. Portable power station prices change weekly and differ by country, tax and sale event, so any price printed here would quickly be wrong. “Check current price” means exactly that — the retailer’s live price for your region is the accurate one. Specs are the manufacturers’ published figures at the time of writing and should be confirmed on the retailer page before purchase.</p>
+        <p><b>Editorial:</b> picks are ordered by how well each model fits its named use case — capacity, output, chemistry, weight and charging — not by commission. If that changes, this page will say so.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h3>Best Portable Power Station</h3>
+        <p>Independent buying guides, comparisons and a sizing calculator for portable power stations and solar generators — written for the US, UK, Australia and everywhere English is spoken.</p>
+      </div>
+      <div>
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="../best-power-station-for-home-backup/">Home backup guide</a></li>
+          <li><a href="../best-power-station-for-cpap-camping/">CPAP and camping guide</a></li>
+          <li><a href="../best-power-station-for-van-life-under-1000/">Van life guide</a></li>
+          <li><a href="../what-size-power-station-do-i-need/">What size do I need?</a></li>
+          <li><a href="../best-portable-power-station-under-500/">Under 500 guide</a></li>
+          <li><a href="../how-to-charge-power-station-with-solar-panels/">Solar charging guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Compare</h3>
+        <ul>
+          <li><a href="../../">Top picks</a></li>
+          <li><a href="../../#calculator">Size calculator</a></li>
+          <li><a href="../../compare/jackery-vs-ecoflow-vs-bluetti/">Jackery vs EcoFlow vs Bluetti</a></li>
+          <li><a href="../../compare/jackery-explorer-1000-v2-vs-ecoflow-delta-2/">Jackery Explorer 1000 v2 vs EcoFlow DELTA 2</a></li>
+          <li><a href="../../compare/ecoflow-delta-2-vs-bluetti-ac180/">EcoFlow DELTA 2 vs Bluetti AC180</a></li>
+          <li><a href="#affiliate-disclosure">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:22px;font-size:.85rem;color:#8fb0c0">EcoFlow, Jackery, Bluetti and Anker SOLIX are trademarks of their respective owners; this site is not affiliated with or endorsed by them. Specs from manufacturer listings — verify before buying.</p>
+  </div>
+</footer>
+
+<!-- Analytics: Cloudflare Web Analytics beacon. Replace REPLACE_WITH_CLOUDFLARE_TOKEN with your token from Cloudflare. --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_CLOUDFLARE_TOKEN"}'></script><!-- Google Analytics 4 (optional, currently off): <script async src="https://www.googletagmanager.com/gtag/js?id=REPLACE_WITH_GA4_ID"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','REPLACE_WITH_GA4_ID');</script> -->
+</body>
+</html>

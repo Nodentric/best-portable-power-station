@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Best Power Station for Home Backup and Fridge (2026)</title>
+<meta name="description" content="Best power station for home backup and keeping a fridge running: worked runtime maths for 1,024Wh and 2,048Wh stations, startup surge, and verified picks." />
+<meta property="og:title" content="Best Power Station for Home Backup and Fridge (2026)" />
+<meta property="og:description" content="Best power station for home backup and keeping a fridge running: worked runtime maths for 1,024Wh and 2,048Wh stations, startup surge, and verified picks." />
+<meta property="og:type" content="article" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f5f4; --surface:#ffffff; --ink:#12181c; --muted:#4e5c64;
+    --line:#d8dedf; --line-strong:#12181c;
+    --accent:#c2430a; --accent-strong:#9a3406; --accent-soft:#fbeee4;
+    --good:#1d7042; --bad:#b3372c;
+    --dark:#10161a; --dark-2:#1a2228; --on-dark:#e9eff1; --on-dark-muted:#a9bcc4;
+    --chip:#eceff0;
+    --radius:5px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1013; --surface:#141a1e; --ink:#edf2f3; --muted:#a5b3ba;
+      --line:#2a3339; --line-strong:#edf2f3;
+      --accent:#ff7a3d; --accent-strong:#ffa071; --accent-soft:#2e1a0e;
+      --good:#4cc07c; --bad:#e07a6d; --chip:#1d262c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+  body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  h1,h2,h3{font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.15;margin:0;font-weight:700}
+  h2{font-size:clamp(1.5rem,3.6vw,2.05rem);letter-spacing:-.02em}
+  h3{font-size:1.12rem;letter-spacing:-.01em}
+  p{margin:.6em 0}
+  a{color:var(--accent-strong);text-underline-offset:2px}
+  @media (prefers-color-scheme: dark){ a{color:var(--accent)} }
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:2px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  section[id],article[id]{scroll-margin-top:84px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:56px 0 10px}
+  .sec-head{max-width:700px;margin-bottom:26px;border-top:3px solid var(--line-strong);padding-top:18px}
+  .sec-head p{color:var(--muted);font-size:1.02rem;margin:.55em 0 0}
+  .tag{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.02em;text-transform:none;font-size:.85rem;color:var(--accent-strong);margin-bottom:10px}
+  @media (prefers-color-scheme: dark){ .tag{color:var(--accent)} }
+  /* Disclosure strip — one line, never a paragraph */
+  .disclosure-strip{background:var(--dark);color:var(--on-dark-muted);font-size:.83rem;padding:7px 0}
+  .disclosure-strip .wrap{display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden}
+  .disclosure-strip b{color:var(--on-dark);white-space:nowrap;font-weight:600}
+  .disclosure-strip span{overflow:hidden;text-overflow:ellipsis}
+  .disclosure-strip a{color:var(--on-dark);white-space:nowrap}
+  /* Header — slim single bar; not sticky on phones */
+  header.site{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line-strong)}
+  .nav{display:flex;align-items:center;gap:10px 18px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+  .brand span{color:var(--accent-strong);font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.7rem;letter-spacing:.04em;margin-left:9px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .brand span{color:var(--accent)} }
+  nav.main{display:flex;gap:0;flex-wrap:wrap;margin-left:auto}
+  nav.main a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;padding:7px 9px;min-height:36px;display:inline-flex;align-items:center;border-radius:3px}
+  nav.main a:hover{background:var(--chip);text-decoration:underline;text-underline-offset:3px}
+  .region-switch{display:flex;align-items:center;gap:0;background:transparent;border:1px solid var(--line);border-radius:var(--radius);padding:2px}
+  .region-switch button{border:0;background:transparent;font:inherit;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.8rem;padding:5px 10px;border-radius:3px;cursor:pointer;color:var(--muted);min-height:32px}
+  .region-switch button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+  /* Hero — flat ink panel, one primary action, facts as a ruled strip */
+  .hero{background:var(--dark);color:var(--on-dark);padding:48px 0 54px}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:start}
+  .hero h1{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+  .hero h1 em{font-style:normal;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:5px}
+  .hero .lede{font-size:1.08rem;color:var(--on-dark-muted);max-width:33em;margin-top:16px}
+  .hero-ctas{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;border-radius:var(--radius);padding:12px 20px;min-height:48px;font-size:1rem;border:0;cursor:pointer}
+  .btn-amber{background:var(--accent);color:#fff}
+  .btn-amber:hover{background:var(--accent-strong)}
+  @media (prefers-color-scheme: dark){ .btn-amber{color:#181008} .btn-amber:hover{background:var(--accent-strong)} }
+  .btn-ghost{background:transparent;color:var(--on-dark);border:0;padding:12px 2px;text-decoration:underline;text-underline-offset:4px;border-radius:0}
+  .btn-ghost:hover{color:#fff}
+  .hero-points{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-top:1px solid var(--dark-2);padding-top:14px}
+  .hero-points span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:500;color:var(--on-dark-muted);padding:2px 14px 2px 0;margin-right:14px;border-right:1px solid var(--dark-2)}
+  .hero-points span:last-child{border-right:0}
+  .hero figure{margin:0}
+  .hero img{width:100%;border-radius:var(--radius);display:block;aspect-ratio:4/3.4;object-fit:cover}
+  .hero figcaption{font-size:.82rem;color:var(--on-dark-muted);margin-top:9px;line-height:1.45}
+  /* Quick picker — an index, not four identical cards */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:0;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line-strong)}
+  .quick a{padding:16px 18px 18px;text-decoration:none;color:var(--ink);display:block;border-left:1px solid var(--line)}
+  .quick a:first-child{border-left:0}
+  .quick a:hover{background:var(--chip)}
+  .quick a:hover h3{text-decoration:underline;text-underline-offset:3px}
+  .quick .q-ico{display:block;margin-bottom:10px}
+  .quick h3{font-size:1rem}
+  .quick p{font-size:.88rem;color:var(--muted);margin:.3em 0 0;line-height:1.45}
+  svg.ic{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* Product entries — spec sheets, no shadows, no nested boxes */
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  .card{background:transparent;border:0;border-top:2px solid var(--line-strong);border-radius:0;padding:20px 0 26px;display:flex;flex-direction:column}
+  .card .badge{align-self:flex-start;background:transparent;color:var(--accent-strong);font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.02em;text-transform:none;font-size:.82rem;padding:0;border-radius:0}
+  @media (prefers-color-scheme: dark){ .card .badge{color:var(--accent)} }
+  .card h3{font-size:1.3rem;margin-top:6px;letter-spacing:-.015em}
+  .card .brandline{color:var(--muted);font-weight:500;font-size:.92rem}
+  .specrow{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0 4px;border-top:1px solid var(--line)}
+  .specrow span{background:transparent;border-radius:0;padding:7px 10px 7px 0;font-size:.9rem;font-weight:400;color:var(--muted);border-bottom:1px solid var(--line)}
+  .specrow span b{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink);font-size:.95rem}
+  .proscons{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.92rem;margin:10px 0 16px}
+  .proscons ul{margin:5px 0 0;padding-left:16px}
+  .proscons li{margin:3px 0}
+  .proscons .pc-t{font-weight:600;font-size:.8rem;font-family:"IBM Plex Mono",monospace}
+  .pc-pro .pc-t{color:var(--good)} .pc-con .pc-t{color:var(--bad)}
+  .card .why{color:var(--ink);font-size:.97rem}
+  .pricebox{margin-top:auto;border:0;border-top:1px solid var(--line);background:transparent;border-radius:0;padding:14px 0 0}
+  .pricebox .p-label{font-size:.8rem;font-weight:600;font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+  .pricebox .p-note{font-size:.88rem;color:var(--muted);display:inline}
+  .buy-btn{margin-top:12px;display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:var(--surface) !important;text-decoration:none;font-weight:600;border-radius:var(--radius);padding:12px;min-height:48px;text-align:center}
+  .buy-btn:hover{background:var(--accent-strong);color:#fff !important}
+  .placeholder-note{font-size:.78rem;color:var(--muted);margin-top:7px}
+  /* Calculator — one ruled panel; result is a dark readout block */
+  .calc{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line-strong);border-radius:0;overflow:visible}
+  .calc-top{background:transparent;color:var(--ink);padding:20px 22px 0}
+  .calc-top h3{color:var(--ink);font-size:1.15rem}
+  .calc-top p{color:var(--muted);margin:.3em 0 0;font-size:.94rem}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px 4px}
+  .presets button{font:inherit;font-weight:600;font-size:.9rem;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:8px 14px;cursor:pointer;min-height:40px}
+  .presets button:hover{background:var(--chip)}
+  .presets button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+  .device-list{padding:8px 22px 4px;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .device{display:flex;align-items:center;gap:11px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;background:transparent}
+  .device.on{border-color:var(--line);background:transparent}
+  .device .toggle{flex:0 0 auto;width:38px;height:38px;border-radius:var(--radius);border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .device.on .toggle{background:var(--accent);border-color:var(--accent);color:#fff}
+  .device .d-name{font-weight:600;font-size:.94rem;line-height:1.25}
+  .device .d-watts{font-size:.8rem;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  .device .d-inputs{margin-left:auto;display:flex;gap:8px;align-items:flex-end}
+  .device:not(.on) .d-inputs{opacity:.32}
+  .device label{font-size:.68rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;display:flex;flex-direction:column;gap:2px}
+  .device input[type="number"]{width:56px;font:inherit;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92rem;padding:5px 7px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);min-height:38px}
+  .device input[type="number"]:disabled{cursor:not-allowed}
+  .calc-result{margin:18px 22px 22px;background:var(--dark);color:var(--on-dark);border:0;border-radius:var(--radius);padding:18px 20px}
+  .calc-result .r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .calc-result .r-num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(1.25rem,3.4vw,1.7rem);letter-spacing:-.01em}
+  .calc-result .r-lab{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--on-dark-muted);margin-top:2px}
+  .calc-result .r-rec{margin:14px 0 0;font-size:.98rem;color:var(--on-dark)}
+  .calc-result .r-rec b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .calc-note{padding:0 22px 20px;font-size:.87rem;color:var(--muted);margin:0}
+  /* Comparison table — ruled ledger, mono figures */
+  .table-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line-strong);border-radius:0;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  caption{text-align:left;font-weight:600;padding:15px 16px 6px;font-size:1rem}
+  th,td{padding:10px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+  thead th{background:transparent;color:var(--muted);border-top:0;border-bottom:2px solid var(--line-strong);font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.03em;text-transform:none;font-size:.8rem}
+  tbody tr:nth-child(even){background:transparent}
+  tbody tr:hover{background:var(--chip)}
+  td{font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+  td.model{font-weight:600;font-family:"IBM Plex Sans",sans-serif;font-size:.93rem}
+  td[data-label="Best for"]{font-family:"IBM Plex Sans",sans-serif}
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filter-row button{font:inherit;font-weight:600;font-size:.9rem;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:8px 14px;cursor:pointer;min-height:40px}
+  .filter-row button:hover{background:var(--chip)}
+  .filter-row button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  /* Brand verdict — columns divided by rules, not cards */
+  .versus{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--line-strong)}
+  .v-card{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:18px 20px 20px;box-shadow:none}
+  .v-card:first-child{border-left:0;padding-left:0}
+  .v-card h3{font-size:1.2rem}
+  .v-card .v-tag{font-weight:600;color:var(--accent-strong);font-size:.9rem;margin-top:2px}
+  @media (prefers-color-scheme: dark){ .v-card .v-tag{color:var(--accent)} }
+  .v-card ul{padding-left:17px;margin:10px 0 16px;font-size:.94rem}
+  .v-card li{margin:5px 0}
+  .verdict{margin-top:22px;background:var(--accent-soft);border:0;border-left:4px solid var(--accent);border-radius:0;padding:18px 20px}
+  /* Guides — editorial articles, hairline separated */
+  .guides{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  .guide{background:transparent;border:0;border-top:2px solid var(--line-strong);border-radius:0;overflow:visible;padding:20px 0 26px}
+  .guide img{width:100%;height:200px;object-fit:cover;display:block;border-radius:var(--radius);margin-bottom:16px}
+  .guide .g-body{padding:0}
+  .guide .g-size{display:block;background:transparent;color:var(--ink);font-weight:600;font-family:"IBM Plex Mono",monospace;border-radius:0;padding:0;font-size:.86rem;margin:8px 0 4px}
+  .guide ul{padding-left:18px;margin:8px 0;font-size:.95rem}
+  .guide li{margin:4px 0}
+  .guide p{color:var(--muted);font-size:.96rem}
+  .guide p b,.guide li b{color:var(--ink)}
+  .guide-figure{margin:26px 0 0}
+  .guide-figure img{width:100%;height:300px;object-fit:cover;border-radius:var(--radius);display:block}
+  .guide-figure figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+  /* Regions — plain reference columns */
+  .regions{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--line-strong)}
+  .region{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:18px 20px 6px}
+  .region:first-child{border-left:0;padding-left:0}
+  .region h3{display:flex;align-items:baseline;gap:9px;font-size:1.08rem}
+  .region .flag{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--surface);border-radius:3px;padding:2px 8px;font-size:.8rem;font-weight:600;letter-spacing:.04em}
+  .region dl{margin:8px 0 0;font-size:.93rem}
+  .region dt{font-weight:600;margin-top:10px}
+  .region dd{margin:2px 0 0;color:var(--muted)}
+  /* Checklist — numbered, not fake checkboxes */
+  .checklist{background:transparent;border:0;border-top:2px solid var(--line-strong);border-radius:0;padding:6px 0 0}
+  .checklist ul{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px;counter-reset:cl}
+  .checklist li{padding:11px 0 11px 34px;position:relative;font-size:.96rem;border-bottom:1px solid var(--line)}
+  .checklist li::before{counter-increment:cl;content:counter(cl,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;color:var(--accent-strong)}
+  @media (prefers-color-scheme: dark){ .checklist li::before{color:var(--accent)} }
+  .checklist li::after{content:none}
+  /* FAQ — open ruled list */
+  details{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:0;padding:2px 0}
+  details:first-of-type{border-top:2px solid var(--line-strong)}
+  summary{font-weight:600;cursor:pointer;padding:14px 0;font-size:1.02rem;list-style-position:outside}
+  summary:hover{color:var(--accent-strong)}
+  details p{color:var(--muted);padding-bottom:16px;margin:0;max-width:46em}
+  .disclosure-full{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0;padding:22px}
+  .disclosure-full p{font-size:.95rem;color:var(--muted)}
+  footer{margin-top:60px;background:var(--dark);color:var(--on-dark-muted);padding:36px 0 42px;font-size:.92rem}
+  footer .f-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+  footer h3{color:var(--on-dark);font-size:1rem;margin-bottom:8px}
+  footer a{color:var(--on-dark)}
+  footer ul{list-style:none;padding:0;margin:0}
+  footer li{margin:5px 0}
+  .updated{font-size:.86rem;color:var(--muted);margin-top:16px}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero img{aspect-ratio:16/10}
+    .quick{grid-template-columns:1fr 1fr}
+    .quick a{border-left:0;border-top:1px solid var(--line)}
+    .quick a:nth-child(-n+2){border-top:0}
+    .quick a:nth-child(even){border-left:1px solid var(--line)}
+    .versus,.regions{grid-template-columns:1fr;border-top:2px solid var(--line-strong)}
+    .v-card,.region{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .v-card:first-child,.region:first-child{border-top:0}
+    .device-list{grid-template-columns:1fr}
+    footer .f-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .disclosure-strip .wrap{white-space:normal;flex-wrap:wrap}
+    .disclosure-strip span{overflow:visible;text-overflow:clip}
+    header.site{position:static}
+    section[id],article[id]{scroll-margin-top:16px}
+    section{padding:44px 0 8px}
+    .brand span{display:none}
+    nav.main{margin-left:0;order:3;width:100%}
+    .region-switch{margin-left:auto}
+    .picks,.guides{grid-template-columns:1fr}
+    .proscons{grid-template-columns:1fr;gap:8px}
+    .checklist ul{grid-template-columns:1fr}
+    .quick{grid-template-columns:1fr}
+    .quick a{border-top:1px solid var(--line)}
+    .quick a:nth-child(even){border-left:0}
+    .quick a:first-child{border-top:0}
+    .hero{padding:36px 0 40px}
+    .hero-ctas{gap:14px}
+    .btn-amber{width:100%}
+    /* Keep the calculator answer in reach while tapping devices */
+    .calc-result{position:sticky;bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:5;margin:14px 14px 16px}
+    .calc-result .r-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .presets,.device-list{padding-left:16px;padding-right:16px}
+    .calc-top{padding-left:16px;padding-right:16px}
+    .calc-note{padding-left:16px;padding-right:16px}
+    /* Stack tables into labelled rows — no sideways scrolling */
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tbody tr{border-top:2px solid var(--line);padding:8px 0}
+    tbody tr:hover{background:transparent}
+    td{border-top:0;padding:5px 16px;display:flex;justify-content:space-between;gap:16px;text-align:right}
+    td::before{content:attr(data-label);font-weight:600;color:var(--muted);font-size:.78rem;font-family:"IBM Plex Sans",sans-serif;text-align:left;padding-top:2px}
+    td.model{background:var(--chip);font-size:1rem;text-align:left}
+    td.model::before{content:""}
+    caption{display:block}
+  }
+
+  /* Article pages — reuse homepage classes; small additions only */
+  .crumbs{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);padding:22px 0 0}
+  .crumbs a{color:var(--muted)}
+  .article-hero{background:var(--dark);color:var(--on-dark);padding:40px 0 46px}
+  .article-hero h1{font-size:clamp(1.8rem,4.4vw,2.7rem);letter-spacing:-.025em;line-height:1.1;max-width:22em}
+  .article-hero .lede{font-size:1.08rem;color:var(--on-dark-muted);max-width:36em;margin-top:16px}
+  .article-meta{font-family:"IBM Plex Mono",monospace;font-size:.83rem;color:var(--on-dark-muted);margin-top:18px}
+  .article-body{max-width:760px}
+  .article-body h2{margin-top:44px;border-top:3px solid var(--line-strong);padding-top:16px}
+  .article-body h3{margin-top:28px}
+  .article-body ul,.article-body ol{padding-left:20px}
+  .article-body li{margin:5px 0}
+  .answer{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 20px;margin:26px 0}
+  .answer p{margin:.4em 0}
+  .answer b{font-family:"IBM Plex Mono",monospace}
+  .callout{border:1px solid var(--line);border-left:4px solid var(--accent);padding:16px 20px;margin:24px 0}
+  .callout p{margin:.4em 0}
+  .spec-note{font-size:.88rem;color:var(--muted)}
+  .related{border-top:2px solid var(--line-strong);margin-top:48px;padding-top:18px}
+  .related ul{padding-left:18px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Best power station for home backup and keeping a fridge running",
+  "description": "Best power station for home backup and keeping a fridge running: worked runtime maths for 1,024Wh and 2,048Wh stations, startup surge, and verified picks.",
+  "author": {
+    "@type": "Organization",
+    "name": "Best Portable Power Station",
+    "url": "https://bestportablepowerstation.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Best Portable Power Station",
+    "url": "https://bestportablepowerstation.com/"
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://bestportablepowerstation.com/guides/best-power-station-for-home-backup/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long will a 1,000Wh power station run a fridge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 13 hours for a typical full-size fridge averaging 65W, or about 19 hours for an efficient top-freezer averaging 45W. The maths is usable energy (rated Wh x 0.85 for inverter losses) divided by average watts: a 1,024Wh station delivers about 870Wh, and 870 / 65 = 13.4 hours. Check your fridge's EnergyGuide label for its own annual kWh, which gives a more accurate figure than any average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size power station do I need for a fridge during a power cut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For an overnight outage, a 1,024Wh station with at least a 1,800W inverter is enough for a typical fridge. For a full day, buy 2,048Wh. For multi-day outages, look at 3,600Wh, extra batteries, or solar panels to recharge during the day. Size the inverter for the compressor's startup surge first, then size the battery for the hours you need."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a portable power station start a fridge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if its surge rating clears the compressor's startup draw. A full-size fridge typically needs 600W to 1,500W for a second at startup, so a station rated 1,800W continuous with a 2,700W surge handles most fridges. Small stations under 1,000W often trip on startup even when they hold enough energy to run the fridge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run a fridge and a freezer from one power station?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on a 2,048Wh station or larger, but budget for both: a fridge averaging 65W plus a chest freezer averaging about 30W is roughly 95W combined, so a 2,048Wh station (about 1,741Wh usable) runs both for about 18 hours. The two compressors can also start at the same moment, so you need surge headroom for both."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to run a power station indoors during a blackout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A portable power station is a battery with an inverter, so it produces no fumes and is safe indoors, unlike a petrol generator. Keep it dry, give the vents airflow, and do not cover it while it is running or charging. Never plug it into a wall socket to backfeed house wiring."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="disclosure-strip">
+  <div class="wrap">
+    <b>Affiliate disclosure</b>
+    <span>Buy buttons earn us a commission at no extra cost to you. They are placeholders until affiliate IDs are added, and prices are always checked at the retailer.</span>
+    <a href="#affiliate-disclosure">Full disclosure</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../../">Best Portable Power Station<span>bestportablepowerstation.com</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../#picks">Top picks</a>
+      <a href="../../#calculator">Size calculator</a>
+      <a href="../../#compare">Compare all</a>
+      <a href="../../#guides">Guides</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap crumbs"><a href="../../">Home</a> &rsaquo; <a href="../../#guides">Guides</a> &rsaquo; Best power station for home backup and keeping a fridge running</div>
+  <div class="article-hero">
+    <div class="wrap">
+      <h1>Best power station for home backup and keeping a fridge running</h1>
+      <p class="lede">A fridge is the first load most people want to protect in a power cut. This guide works out how long it really runs on a 1,024Wh and a 2,048Wh station, what startup surge to plan for, and which stations to buy.</p>
+      <p class="article-meta">Updated 8 December 2026 &middot; Specs checked against manufacturer listings &middot; No prices printed &mdash; check current price at the retailer</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap article-body">
+<div class="answer">
+<p><b>Short answer:</b> a 1,024Wh station runs an efficient modern fridge for about 13 hours; a 2,048Wh station for about 27 hours. For most households the best default is the <b>EcoFlow DELTA 2 Max</b> (2,048Wh, 2,400W): it starts a fridge comfortably, covers a full day of essentials, and can grow with extra batteries. If outages where you live are usually overnight only, the smaller <b>EcoFlow DELTA 2</b> (1,024Wh, 1,800W) is enough &mdash; and much easier to carry.</p>
+</div>
+
+<p>A fridge is the first thing most people want to keep running in a power cut, and it is also the load most people size wrong. It has three numbers that matter: how much energy it uses over a day, how much power it draws while the compressor is running, and how much it briefly pulls when the compressor starts. Get the first wrong and the battery runs out at 3 a.m. Get the third wrong and the station trips the moment the compressor kicks in.</p>
+
+<h2>How long will a power station run a fridge?</h2>
+
+<p>Start with your fridge&rsquo;s daily energy use, from its yellow EnergyGuide label: take the annual kWh, divide by 365, and you have Wh per day. A modern efficient top-freezer uses roughly 1,000Wh a day; a typical full-size fridge roughly 1,500Wh a day; a large side-by-side or French-door model roughly 1,800Wh a day. Divide by 24 and you get the average draw: about 45W, 65W and 75W. The compressor draws far more while running &mdash; typically 100 to 250W &mdash; but it cycles on and off, so the average is what decides battery size.</p>
+
+<p>Next, allow for inverter losses. A station never delivers its full rated capacity through its AC outlets: converting stored DC power to household AC costs roughly 15%. The method used across this site &mdash; and in the <a href="../../#calculator">size calculator</a> &mdash; is usable Wh = rated Wh &times; 0.85. A typical fridge at 65W on a 1,024Wh station: 1,024 &times; 0.85 = 870Wh usable, and 870 &divide; 65 = 13.4 hours. On a 2,048Wh station the same fridge runs 26.8 hours, and on a 3,600Wh station 47 hours.</p>
+
+<div class="table-card">
+<table>
+<caption>Fridge runtime by station size (85% usable capacity)</caption>
+<thead><tr><th>Station size</th><th>Usable energy</th><th>Efficient fridge, 45W</th><th>Typical fridge, 65W</th><th>Large fridge, 75W</th></tr></thead>
+<tbody>
+<tr><td class="model" data-label="Station size">1,024Wh class</td><td data-label="Usable energy">870Wh</td><td data-label="Efficient fridge, 45W">19 hours</td><td data-label="Typical fridge, 65W">13 hours</td><td data-label="Large fridge, 75W">12 hours</td></tr>
+<tr><td class="model" data-label="Station size">2,048Wh class</td><td data-label="Usable energy">1,741Wh</td><td data-label="Efficient fridge, 45W">39 hours</td><td data-label="Typical fridge, 65W">27 hours</td><td data-label="Large fridge, 75W">23 hours</td></tr>
+<tr><td class="model" data-label="Station size">3,600Wh class</td><td data-label="Usable energy">3,060Wh</td><td data-label="Efficient fridge, 45W">68 hours</td><td data-label="Typical fridge, 65W">47 hours</td><td data-label="Large fridge, 75W">41 hours</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Startup surge: the number that trips small stations</h2>
+
+<p>When a compressor motor starts, it briefly draws two to three times its running watts: published planning ranges for a full-size fridge run from about 600W to 1,500W at startup. The spike lasts a second or less, but the inverter has to deliver it instantly or the fridge will not start. Buy a station with at least 1,500W of continuous AC output for a full-size fridge; every pick below clears that bar, the smallest being 1,800W continuous with a 2,700W surge.</p>
+
+<h2>What else to run &mdash; and what to skip</h2>
+
+<p>A Wi-Fi router draws about 10W, a set of LED lights about 20W, phone charging about 10W, and a laptop about 65W while charging. Add those to a 65W-average fridge and the combined average is roughly 105W: about 8 hours on a 1,024Wh station, or about 17 hours on a 2,048Wh station. That is the realistic shape of a day-long outage.</p>
+
+<p>What to skip matters just as much. Anything that makes heat from electricity is a battery killer: an electric kettle draws about 1,500W, a space heater 1,500W or more. Boil water on a gas hob instead. A microwave, at about 1,000W, works on a 1,800W-plus inverter, but drop it first if the outage stretches into a second day. Do not try to run a whole house from a portable station &mdash; heating pumps, water heaters, ovens and air conditioning are too powerful or too hungry.</p>
+
+<h2>How to choose your size</h2>
+
+<p><b>Overnight outages only (up to about 12 hours).</b> A 1,024Wh station with an 1,800W inverter covers an efficient or typical fridge plus router and lights.</p>
+
+<p><b>A full day to a day and a half.</b> A 2,048Wh station is the sweet spot: about 27 hours on a typical fridge alone, or about 17 hours with router, lights, phones and a laptop. It is heavy &mdash; around 23 kg for the DELTA 2 Max &mdash; but it still fits in a car boot.</p>
+
+<p><b>Multi-day outages.</b> Look at 3,600Wh, expansion batteries, or solar. A 3,600Wh station runs a typical fridge for about 47 hours; daytime solar replaces a good part of what the fridge used overnight. If multi-day outages are regular where you live, expansion matters more than starting capacity. If you are unsure, use the <a href="../../guides/what-size-power-station-do-i-need/">what size do I need guide</a>.</p>
+
+<h2>Top picks for home backup</h2>
+
+<div class="table-card">
+<table>
+<caption>Home backup picks at a glance &mdash; manufacturer specs</caption>
+<thead><tr><th>Model</th><th>Capacity</th><th>AC output / surge</th><th>Battery</th><th>Weight</th><th>Max solar in</th></tr></thead>
+<tbody>
+<tr><td class="model" data-label="Model">EcoFlow DELTA 2 Max</td><td data-label="Capacity">2,048Wh</td><td data-label="AC output / surge">2,400W / 4,800W</td><td data-label="Battery">LiFePO4</td><td data-label="Weight">23 kg</td><td data-label="Max solar in">1,000W</td></tr>
+<tr><td class="model" data-label="Model">EcoFlow DELTA 2</td><td data-label="Capacity">1,024Wh</td><td data-label="AC output / surge">1,800W / 2,700W</td><td data-label="Battery">LiFePO4</td><td data-label="Weight">12 kg</td><td data-label="Max solar in">500W</td></tr>
+<tr><td class="model" data-label="Model">Jackery Explorer 2000 Plus</td><td data-label="Capacity">2,042Wh</td><td data-label="AC output / surge">3,000W / 6,000W</td><td data-label="Battery">LiFePO4</td><td data-label="Weight">27.9 kg</td><td data-label="Max solar in">1,400W</td></tr>
+<tr><td class="model" data-label="Model">Bluetti AC180</td><td data-label="Capacity">1,152Wh</td><td data-label="AC output / surge">1,800W / 2,700W</td><td data-label="Battery">LiFePO4</td><td data-label="Weight">16 kg</td><td data-label="Max solar in">500W</td></tr>
+</tbody>
+</table>
+</div>
+<p class="spec-note">Specs are the manufacturers&rsquo; published figures for the current versions. Outlet types and voltage differ by country version; buy the version made for your country.</p>
+
+<h3>EcoFlow DELTA 2 Max &mdash; best overall for home backup</h3>
+<p>2,048Wh, 2,400W AC output (4,800W surge), LiFePO4, 23 kg, up to 1,000W solar input, expandable to 6,144Wh. Enough capacity for a day of fridge plus essentials, and wall charging to 80% in about 43 minutes per EcoFlow. <b>Who should skip it:</b> anyone who carries the station up stairs regularly &mdash; at 23 kg it is a two-handed lift &mdash; and anyone whose outages are only ever overnight.</p>
+<a class="buy-btn" href="#affiliate-disclosure">Check current price &mdash; EcoFlow DELTA 2 Max &rarr;</a>
+<p class="placeholder-note">Affiliate link placeholder &mdash; no affiliate ID added yet</p>
+
+<h3>EcoFlow DELTA 2 &mdash; best 1,024Wh option</h3>
+<p>1,024Wh, 1,800W AC output (2,700W surge), LiFePO4, 12 kg, up to 500W solar input, expandable to 3,072Wh. About 13 hours on a typical fridge, with wall charging to 80% in about 50 minutes per EcoFlow. <b>Who should skip it:</b> households with a large side-by-side fridge and a full day without power, and anyone running a fridge and a freezer together for a day or more.</p>
+<a class="buy-btn" href="#affiliate-disclosure">Check current price &mdash; EcoFlow DELTA 2 &rarr;</a>
+<p class="placeholder-note">Affiliate link placeholder &mdash; no affiliate ID added yet</p>
+
+<h3>Jackery Explorer 2000 Plus &mdash; best for heavy loads and expansion</h3>
+<p>2,042Wh, 3,000W AC output (6,000W surge), LiFePO4, 27.9 kg, up to 1,400W solar input, expandable to 24kWh. The strongest inverter here: if your backup plan might one day include a freezer or a sump pump, the 3,000W output gives the most headroom. <b>Who should skip it:</b> anyone who wants to lift the station into a car alone, and anyone in the UK &mdash; Jackery&rsquo;s UK page has listed this model as discontinued, so confirm it is on sale in your country first.</p>
+<a class="buy-btn" href="#affiliate-disclosure">Check current price &mdash; Jackery Explorer 2000 Plus &rarr;</a>
+<p class="placeholder-note">Affiliate link placeholder &mdash; no affiliate ID added yet</p>
+
+<h3>Bluetti AC180 &mdash; best value 1,152Wh option</h3>
+<p>1,152Wh, 1,800W AC output (2,700W surge), LiFePO4, 16 kg, up to 500W solar input, with a 2,700W Power Lifting mode and 1,440W turbo charging to 80% in about 45 minutes per Bluetti. <b>Who should skip it:</b> anyone who carries the station often &mdash; at 16 kg it is the heaviest 1kWh-class pick &mdash; and anyone who wants to expand later, because Bluetti&rsquo;s own FAQ says the AC180 does not support capacity expansion.</p>
+<a class="buy-btn" href="#affiliate-disclosure">Check current price &mdash; Bluetti AC180 &rarr;</a>
+<p class="placeholder-note">Affiliate link placeholder &mdash; no affiliate ID added yet</p>
+
+<h2>Recharging during an outage, and what not to do</h2>
+
+<p>A station is only as useful as your plan to refill it. Wall charging is fastest when the power returns, even briefly: most picks above recharge to 80% in under an hour. Solar is the only option while the grid is still down &mdash; as a rough guide, a 400W panel in good sun replaces roughly half a 1,024Wh station&rsquo;s charge in four to five hours. Keep the station charged between outages, and test it on the fridge once during the day, when a failure costs nothing.</p>
+
+<p>Never plug a power station into a wall socket to &ldquo;backfeed&rdquo; your house wiring: it is dangerous for you and for anyone working on the lines outside. Plug the fridge directly into the station instead. A power station produces no fumes and is safe indoors, unlike a petrol generator, but it is not weatherproof &mdash; do not leave it in the rain.</p>
+
+<div class="related">
+<h3>Related guides</h3>
+<ul>
+<li><a href="../../guides/what-size-power-station-do-i-need/">What size power station do I need?</a> &mdash; the sizing method behind the maths above.</li>
+<li><a href="../../guides/best-power-station-for-cpap-camping/">Best power station for CPAP camping</a> &mdash; the same runtime maths for a CPAP machine overnight.</li>
+<li><a href="../../compare/ecoflow-delta-2-vs-bluetti-ac180/">EcoFlow DELTA 2 vs Bluetti AC180</a> &mdash; the two 1kWh-class picks head to head.</li>
+</ul>
+</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Frequently asked questions</span>
+        <h2>FAQ</h2>
+      </div>
+      <details>
+        <summary>How long will a 1,000Wh power station run a fridge?</summary>
+        <p>About 13 hours for a typical full-size fridge averaging 65W, or about 19 hours for an efficient top-freezer averaging 45W. The maths is usable energy (rated Wh x 0.85 for inverter losses) divided by average watts: a 1,024Wh station delivers about 870Wh, and 870 / 65 = 13.4 hours. Check your fridge's EnergyGuide label for its own annual kWh, which gives a more accurate figure than any average.</p>
+      </details>
+      <details>
+        <summary>What size power station do I need for a fridge during a power cut?</summary>
+        <p>For an overnight outage, a 1,024Wh station with at least a 1,800W inverter is enough for a typical fridge. For a full day, buy 2,048Wh. For multi-day outages, look at 3,600Wh, extra batteries, or solar panels to recharge during the day. Size the inverter for the compressor's startup surge first, then size the battery for the hours you need.</p>
+      </details>
+      <details>
+        <summary>Can a portable power station start a fridge?</summary>
+        <p>Yes, if its surge rating clears the compressor's startup draw. A full-size fridge typically needs 600W to 1,500W for a second at startup, so a station rated 1,800W continuous with a 2,700W surge handles most fridges. Small stations under 1,000W often trip on startup even when they hold enough energy to run the fridge.</p>
+      </details>
+      <details>
+        <summary>Can I run a fridge and a freezer from one power station?</summary>
+        <p>Yes, on a 2,048Wh station or larger, but budget for both: a fridge averaging 65W plus a chest freezer averaging about 30W is roughly 95W combined, so a 2,048Wh station (about 1,741Wh usable) runs both for about 18 hours. The two compressors can also start at the same moment, so you need surge headroom for both.</p>
+      </details>
+      <details>
+        <summary>Is it safe to run a power station indoors during a blackout?</summary>
+        <p>Yes. A portable power station is a battery with an inverter, so it produces no fumes and is safe indoors, unlike a petrol generator. Keep it dry, give the vents airflow, and do not cover it while it is running or charging. Never plug it into a wall socket to backfeed house wiring.</p>
+      </details>
+    </div>
+  </section>
+
+<section id="affiliate-disclosure">
+    <div class="wrap">
+      <div class="disclosure-full">
+        <h2 style="font-size:1.4rem">Affiliate disclosure &amp; how this page works</h2>
+        <p><b>Status: placeholders only.</b> Best Portable Power Station is planned as an affiliate site for bestportablepowerstation.com. Every &ldquo;check price&rdquo; button on this page is currently an <b>affiliate link placeholder</b>: it points back to this disclosure instead of a retailer, because no affiliate IDs (Amazon Associates, brand direct programmes or network IDs) have been added yet. When real IDs are added, those buttons will link to retailers in the US, UK and Australia and we may earn a commission on qualifying purchases &mdash; at no additional cost to you.</p>
+        <p><b>Prices:</b> we deliberately do not print fixed prices. Portable power station prices change weekly and differ by country, tax and sale event, so any price printed here would quickly be wrong. &ldquo;Check current price&rdquo; means exactly that &mdash; the retailer&rsquo;s live price for your region is the accurate one. Specs are the manufacturers&rsquo; published figures at the time of writing and should be confirmed on the retailer page before purchase.</p>
+        <p><b>Editorial:</b> picks are ordered by how well each model fits its named use case &mdash; capacity, output, chemistry, weight and charging &mdash; not by commission. If that changes, this page will say so.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h3>Best Portable Power Station</h3>
+        <p>Independent buying guides, comparisons and a sizing calculator for portable power stations and solar generators &mdash; written for the US, UK, Australia and everywhere English is spoken.</p>
+      </div>
+      <div>
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="../../guides/best-power-station-for-home-backup/">Home backup guide</a></li>
+          <li><a href="../../guides/best-power-station-for-cpap-camping/">CPAP camping guide</a></li>
+          <li><a href="../../guides/best-power-station-for-van-life-under-1000/">RV &amp; van life guide</a></li>
+          <li><a href="../../guides/what-size-power-station-do-i-need/">What size do I need?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Compare</h3>
+        <ul>
+          <li><a href="../../#picks">Top picks</a></li>
+          <li><a href="../../#compare">Full comparison table</a></li>
+          <li><a href="../../compare/jackery-vs-ecoflow-vs-bluetti/">Jackery vs EcoFlow vs Bluetti</a></li>
+          <li><a href="../../#calculator">Size calculator</a></li>
+          <li><a href="#affiliate-disclosure">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:22px;font-size:.85rem;color:#8fb0c0">EcoFlow, Jackery, Bluetti and Anker SOLIX are trademarks of their respective owners; this site is not affiliated with or endorsed by them. Specs from manufacturer listings &mdash; verify before buying.</p>
+  </div>
+</footer>
+
+<!-- Analytics: Cloudflare Web Analytics beacon. Replace REPLACE_WITH_CLOUDFLARE_TOKEN with your token from Cloudflare. --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_CLOUDFLARE_TOKEN"}'></script><!-- Google Analytics 4 (optional, currently off): <script async src="https://www.googletagmanager.com/gtag/js?id=REPLACE_WITH_GA4_ID"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','REPLACE_WITH_GA4_ID');</script> -->
+</body>
+</html>
